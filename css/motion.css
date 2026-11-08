@@ -1,0 +1,73 @@
+/* css/motion.css: Page transitions (RGB smear) and the staggered text glitch. */
+:root {
+  --rs: rgba(255, 0, 70, 0.5);
+  --bs: rgba(0, 110, 255, 0.5);
+  --gs: rgba(0, 200, 90, 0.35);
+}
+main.sm-out {
+  animation: smo 0.2s ease-in forwards;
+}
+main.sm-in {
+  animation: smi 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes smo {
+  from {
+    filter: drop-shadow(0 0 0 rgba(255, 0, 70, 0)) drop-shadow(0 0 0 rgba(0, 110, 255, 0))
+      drop-shadow(0 0 0 rgba(0, 200, 90, 0));
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--sd, 1) * -10px));
+    filter: drop-shadow(calc(var(--sx, 14px) * -1) 0 5px var(--rs))
+      drop-shadow(var(--sx, 14px) 0 5px var(--bs)) drop-shadow(0 calc(var(--sx, 14px) * 0.15) 5px var(--gs));
+  }
+}
+@keyframes smi {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--sd, 1) * 12px));
+    filter: drop-shadow(calc(var(--sx, 14px) * -1) 0 5px var(--rs))
+      drop-shadow(var(--sx, 14px) 0 5px var(--bs)) drop-shadow(0 calc(var(--sx, 14px) * 0.15) 5px var(--gs));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: drop-shadow(0 0 0 rgba(255, 0, 70, 0)) drop-shadow(0 0 0 rgba(0, 110, 255, 0))
+      drop-shadow(0 0 0 rgba(0, 200, 90, 0));
+  }
+}
+.rv {
+  animation: rv var(--du, 0.5s) steps(var(--st, 5)) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rv {
+  0% {
+    opacity: 0;
+    transform: translate(var(--jx, 0), var(--jy, 8px));
+    text-shadow:
+      calc(var(--rx, 5px) * -1) 0 var(--rs),
+      var(--rx, 5px) 0 var(--bs);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translate(calc(var(--jx, 0) * -0.4), calc(var(--jy, 8px) * 0.35));
+    text-shadow:
+      calc(var(--rx, 5px) * -0.6) 0 var(--rs),
+      calc(var(--rx, 5px) * 0.6) 0 var(--bs);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  .rv,
+  main.sm-in,
+  main.sm-out {
+    animation: none;
+  }
+}

@@ -1,0 +1,131 @@
+/* css/article.css: Work detail pages: title block, abstract, drop cap, pull quote, sidenotes, notes list. */
+/* article */
+.art {
+  max-width: 40rem;
+  margin: 0 auto;
+  position: relative;
+}
+.art .back {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--dim);
+}
+.art h1 {
+  font: 600 clamp(38px, 6.4vw, 66px)/1.02 var(--disp);
+  letter-spacing: -0.025em;
+  margin: 26px 0 18px;
+}
+.dek {
+  font: italic 400 clamp(20px, 2.6vw, 25px)/1.4 var(--body);
+  color: #3b3b38;
+}
+.by {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--dim);
+  margin: 26px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.by b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.abs {
+  margin: 34px 0 8px;
+  padding: 0 0 0 22px;
+  border-left: 2px solid var(--cob);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+.abs i {
+  font-weight: 600;
+  font-style: italic;
+}
+.art h2 {
+  font: 600 26px/1.2 var(--disp);
+  margin: 52px 0 14px;
+}
+.art p {
+  margin: 0 0 1.1em;
+  hyphens: auto;
+}
+.art > section:first-of-type > p:first-of-type::first-letter {
+  font: 600 4.6em/0.8 var(--disp);
+  float: left;
+  padding: 0.07em 0.1em 0 0;
+}
+.art sup {
+  font: 400 0.62em var(--mono);
+  color: var(--cob);
+  vertical-align: super;
+  padding-left: 1px;
+}
+.art blockquote {
+  font: italic 600 clamp(26px, 4vw, 38px)/1.2 var(--disp);
+  margin: 48px -1.5rem;
+  padding: 22px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+}
+.notes {
+  margin-top: 64px;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3b3b38;
+}
+.notes h2 {
+  font: italic 400 15px var(--body);
+  margin: 0 0 8px;
+  color: var(--dim);
+}
+.notes ol {
+  padding-left: 1.6em;
+}
+.notes li {
+  margin-bottom: 6px;
+}
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 56px;
+  font-style: italic;
+}
+.sn {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .wrap {
+    max-width: 1240px;
+  }
+  .art {
+    margin: 0;
+    max-width: 34rem;
+  }
+  .sn {
+    display: block;
+    float: right;
+    clear: right;
+    width: 13rem;
+    margin: 0.25em -14.5rem 0 0;
+    font: italic 400 13.5px/1.4 var(--body);
+    color: var(--dim);
+  }
+  .sn b {
+    font: 400 11px var(--mono);
+    color: var(--cob);
+    font-style: normal;
+  }
+}
+@media (max-width: 700px) {
+  .art blockquote {
+    margin: 40px 0;
+  }
+}

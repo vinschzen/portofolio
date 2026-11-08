@@ -1,0 +1,94 @@
+/* css/base.css: Design tokens, reset, typography, header / nav, page shell, scrollbar. */
+:root {
+  --paper: #f8f8f6;
+  --ink: #141414;
+  --dim: #6f6f6a;
+  --rule: #d8d8d2;
+  --cob: #2540d9;
+  --disp: "Bodoni Moda", "Didot", "Bodoni 72", serif;
+  --body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 19px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule);
+}
+a:hover {
+  color: var(--cob);
+  text-decoration-color: var(--cob);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cob);
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 8vw, 110px);
+}
+header {
+  border-bottom: 1px solid var(--ink);
+}
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 22px;
+  padding-bottom: 14px;
+}
+.logo {
+  font: italic 600 20px var(--disp);
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 30px;
+  font-style: italic;
+}
+nav a {
+  text-decoration: none;
+}
+nav a.on {
+  border-bottom: 1px solid var(--ink);
+}
+main {
+  display: none;
+  padding: clamp(40px, 8vw, 90px) 0 110px;
+}
+main.on {
+  display: block;
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cob);
+}
+body {
+  overflow-x: clip;
+}

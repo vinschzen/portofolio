@@ -1,0 +1,188 @@
+/* css/home.css: Home, Work list and CV pages: name masthead, education, experience, work index, stack. */
+.name {
+  font: 400 clamp(54px, 12.5vw, 168px)/0.88 var(--disp);
+  letter-spacing: -0.035em;
+}
+.name span {
+  display: block;
+}
+.name span:nth-child(2) {
+  padding-left: 0.9em;
+}
+.name span:nth-child(3) {
+  padding-left: 0.3em;
+  font-style: italic;
+}
+.role {
+  font: italic 400 clamp(18px, 2.4vw, 24px) var(--body);
+  margin-top: 28px;
+  min-height: 1.7em;
+  color: var(--dim);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px clamp(30px, 7vw, 100px);
+  margin-top: 56px;
+  border-top: 1px solid var(--ink);
+  padding-top: 22px;
+}
+.cols h2,
+.sec > h2 {
+  font: italic 400 15px var(--body);
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+.cols p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.cols .k {
+  font: 600 21px/1.25 var(--disp);
+}
+.cols ul {
+  list-style: none;
+  font-size: 17px;
+}
+.cols li {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sec {
+  margin-top: clamp(56px, 9vw, 110px);
+}
+.sec > h2 {
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+  margin-bottom: 26px;
+}
+.lede {
+  font: 400 clamp(22px, 3vw, 30px)/1.35 var(--body);
+  max-width: 30em;
+}
+#eeg {
+  padding: 18px 20px;
+  border: 1px solid var(--ink);
+  overflow: hidden;
+  font: 400 clamp(6.5px, 1.55vw, 12.5px)/1.15 var(--mono);
+  white-space: pre;
+  color: var(--ink);
+  background: #fff;
+}
+#eeg .lb {
+  color: #9a9a94;
+}
+#eeg .hi {
+  color: var(--cob);
+}
+.job {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px clamp(24px, 6vw, 80px);
+}
+.job h3 {
+  font: 600 28px/1.15 var(--disp);
+}
+.job .m {
+  font-style: italic;
+  color: var(--dim);
+  font-size: 16px;
+  margin-top: 6px;
+}
+.sub {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.sub:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sub h4 {
+  font: italic 600 17px var(--body);
+}
+.sub p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-top: 2px;
+}
+.works a.w {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.works a.w:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.w .n {
+  font: italic 600 18px var(--disp);
+  color: var(--dim);
+}
+.w h3 {
+  font: 600 clamp(24px, 3.6vw, 38px)/1.1 var(--disp);
+  letter-spacing: -0.01em;
+}
+.w p {
+  grid-column: 2;
+  font-size: 16px;
+  color: var(--dim);
+  max-width: 38em;
+}
+.w .y {
+  font-style: italic;
+  color: var(--dim);
+}
+dl.st {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 8px 24px;
+  font-size: 17px;
+}
+dl.st dt {
+  font-style: italic;
+  color: var(--dim);
+}
+.jb {
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ink);
+}
+.ed {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.cols li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+/* work list hover: colour + slide only, so text never reflows */
+.w h3 {
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+.w:hover h3 {
+  color: var(--cob);
+  transform: translateX(8px);
+}
+@media (max-width: 700px) {
+  .cols,
+  .job {
+    grid-template-columns: 1fr;
+  }
+  .name span {
+    padding-left: 0 !important;
+  }
+  .works a.w {
+    grid-template-columns: 2.4rem 1fr;
+  }
+  .w .y {
+    display: none;
+  }
+}

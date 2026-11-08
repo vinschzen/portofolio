@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!--
+  ONE COMPLETE WORK PAGE: "Statistical models against gradient boosting".
+  This single file holds everything for this work: the HTML shell, the styles,
+  the written content, the figures and image slots, and the renderer.
+  To edit it with Claude, upload just this file (images stay in ../img/).
+  Edit the content block marked "1. CONTENT" below; section 2 is the renderer.
+-->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Statistical models against gradient boosting · Vinshent L. Wianata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@300;400&display=swap" />
+  <style>
+    /* css/base.css: Design tokens, reset, typography, header / nav, page shell, scrollbar. */
+    :root {
+      --paper: #f8f8f6;
+      --ink: #141414;
+      --dim: #6f6f6a;
+      --rule: #d8d8d2;
+      --cob: #2540d9;
+      --disp: "Bodoni Moda", "Didot", "Bodoni 72", serif;
+      --body: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 19px/1.65 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--rule);
+    }
+
+    a:hover {
+      color: var(--cob);
+      text-decoration-color: var(--cob);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cob);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 clamp(22px, 8vw, 110px);
+    }
+
+    header {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    header .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 22px;
+      padding-bottom: 14px;
+    }
+
+    .logo {
+      font: italic 600 20px var(--disp);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-style: italic;
+    }
+
+    nav a {
+      text-decoration: none;
+    }
+
+    nav a.on {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    main {
+      display: none;
+      padding: clamp(40px, 8vw, 90px) 0 110px;
+    }
+
+    main.on {
+      display: block;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink) transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--ink);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cob);
+    }
+
+    body {
+      overflow-x: clip;
+    }
+
+    /* css/components.css: Shared pieces: figures, image slots, logo spots, collages, buttons, chart frames, embeds. */
+    .fig {
+      margin: 42px 0;
+    }
+
+    .fig figcaption {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--dim);
+      margin-top: 10px;
+      max-width: 46em;
+    }
+
+    .fig figcaption b {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .slot {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: #efefec;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+      color: #9a9a94;
+      font: 400 11px/1.3 var(--mono);
+    }
+
+    .slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.25) contrast(1.05);
+    }
+
+    .slot .ph {
+      white-space: pre;
+    }
+
+    .slot figcaption {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      font: italic 13px var(--body);
+      color: #fff;
+      mix-blend-mode: difference;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: 10px 26px;
+      font: italic 18px var(--body);
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    iframe {
+      width: 100%;
+      height: 80vh;
+      border: 1px solid var(--ink);
+      margin-top: 26px;
+      background: #fff;
+    }
+
+    .fb svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+      border: 1px solid var(--rule);
+    }
+
+    .fb svg text {
+      font: 400 10.5px var(--mono);
+      fill: var(--dim);
+    }
+
+    .fb svg .gl {
+      stroke: var(--rule);
+      stroke-width: 1;
+    }
+
+    .fb pre {
+      font: 400 12px/1.35 var(--mono);
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      overflow: auto;
+    }
+
+    .lg {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      margin: 0 0 8px;
+      color: var(--dim);
+    }
+
+    .lg i {
+      display: inline-block;
+      width: 20px;
+      height: 0;
+      border-top: 2px solid;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .slot.nat {
+      aspect-ratio: auto;
+      display: block;
+      background: none;
+    }
+
+    .slot.nat img {
+      position: static;
+      height: auto;
+      object-fit: initial;
+      filter: none;
+      display: block;
+    }
+
+    .slot.nat figcaption {
+      display: none;
+    }
+
+    .yt {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      margin: 0;
+      border: 1px solid var(--rule);
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      aspect-ratio: 16/9;
+    }
+
+    .collage .slot {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .collage .slot:first-child {
+      grid-row: span 2;
+    }
+
+    .row4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ig {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: 720px;
+      margin: 0 auto;
+      border: 1px solid var(--rule);
+    }
+
+    @media (max-width: 700px) {
+      .row4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .collage {
+        aspect-ratio: auto;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .collage .slot {
+        aspect-ratio: 4/3;
+      }
+
+      .collage .slot:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+    }
+
+    .lgo {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      width: 64px;
+      height: 40px;
+      border: 1px dashed var(--rule);
+      font: 400 9px/1.2 var(--mono);
+      color: #9a9a94;
+      text-align: center;
+    }
+
+    .lgo.big {
+      width: 96px;
+      height: 64px;
+    }
+
+    .lgo::after {
+      content: attr(data-t);
+    }
+
+    .lgo.has {
+      border-color: transparent;
+    }
+
+    .lgo.has::after {
+      content: none;
+    }
+
+    .lgo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: grayscale(1);
+    }
+
+    /* css/article.css: Work detail pages: title block, abstract, drop cap, pull quote, sidenotes, notes list. */
+    /* article */
+    .art {
+      max-width: 40rem;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .art .back {
+      font-style: italic;
+      font-size: 16px;
+      color: var(--dim);
+    }
+
+    .art h1 {
+      font: 600 clamp(38px, 6.4vw, 66px)/1.02 var(--disp);
+      letter-spacing: -0.025em;
+      margin: 26px 0 18px;
+    }
+
+    .dek {
+      font: italic 400 clamp(20px, 2.6vw, 25px)/1.4 var(--body);
+      color: #3b3b38;
+    }
+
+    .by {
+      display: flex;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      color: var(--dim);
+      margin: 26px 0 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .by b {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .abs {
+      margin: 34px 0 8px;
+      padding: 0 0 0 22px;
+      border-left: 2px solid var(--cob);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    .abs i {
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .art h2 {
+      font: 600 26px/1.2 var(--disp);
+      margin: 52px 0 14px;
+    }
+
+    .art p {
+      margin: 0 0 1.1em;
+      hyphens: auto;
+    }
+
+    .art>section:first-of-type>p:first-of-type::first-letter {
+      font: 600 4.6em/0.8 var(--disp);
+      float: left;
+      padding: 0.07em 0.1em 0 0;
+    }
+
+    .art sup {
+      font: 400 0.62em var(--mono);
+      color: var(--cob);
+      vertical-align: super;
+      padding-left: 1px;
+    }
+
+    .art blockquote {
+      font: italic 600 clamp(26px, 4vw, 38px)/1.2 var(--disp);
+      margin: 48px -1.5rem;
+      padding: 22px 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      text-align: center;
+    }
+
+    .notes {
+      margin-top: 64px;
+      border-top: 1px solid var(--ink);
+      padding-top: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #3b3b38;
+    }
+
+    .notes h2 {
+      font: italic 400 15px var(--body);
+      margin: 0 0 8px;
+      color: var(--dim);
+    }
+
+    .notes ol {
+      padding-left: 1.6em;
+    }
+
+    .notes li {
+      margin-bottom: 6px;
+    }
+
+    .next {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 56px;
+      font-style: italic;
+    }
+
+    .sn {
+      display: none;
+    }
+
+    @media (min-width: 1200px) {
+      .wrap {
+        max-width: 1240px;
+      }
+
+      .art {
+        margin: 0;
+        max-width: 34rem;
+      }
+
+      .sn {
+        display: block;
+        float: right;
+        clear: right;
+        width: 13rem;
+        margin: 0.25em -14.5rem 0 0;
+        font: italic 400 13.5px/1.4 var(--body);
+        color: var(--dim);
+      }
+
+      .sn b {
+        font: 400 11px var(--mono);
+        color: var(--cob);
+        font-style: normal;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .art blockquote {
+        margin: 40px 0;
+      }
+    }
+
+    /* css/motion.css: Page transitions (RGB smear) and the staggered text glitch. */
+    :root {
+      --rs: rgba(255, 0, 70, 0.5);
+      --bs: rgba(0, 110, 255, 0.5);
+      --gs: rgba(0, 200, 90, 0.35);
+    }
+
+    main.sm-out {
+      animation: smo 0.2s ease-in forwards;
+    }
+
+    main.sm-in {
+      animation: smi 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    @keyframes smo {
+      from {
+        filter: drop-shadow(0 0 0 rgba(255, 0, 70, 0)) drop-shadow(0 0 0 rgba(0, 110, 255, 0)) drop-shadow(0 0 0 rgba(0, 200, 90, 0));
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(calc(var(--sd, 1) * -10px));
+        filter: drop-shadow(calc(var(--sx, 14px) * -1) 0 5px var(--rs)) drop-shadow(var(--sx, 14px) 0 5px var(--bs)) drop-shadow(0 calc(var(--sx, 14px) * 0.15) 5px var(--gs));
+      }
+    }
+
+    @keyframes smi {
+      from {
+        opacity: 0;
+        transform: translateX(calc(var(--sd, 1) * 12px));
+        filter: drop-shadow(calc(var(--sx, 14px) * -1) 0 5px var(--rs)) drop-shadow(var(--sx, 14px) 0 5px var(--bs)) drop-shadow(0 calc(var(--sx, 14px) * 0.15) 5px var(--gs));
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+        filter: drop-shadow(0 0 0 rgba(255, 0, 70, 0)) drop-shadow(0 0 0 rgba(0, 110, 255, 0)) drop-shadow(0 0 0 rgba(0, 200, 90, 0));
+      }
+    }
+
+    .rv {
+      animation: rv var(--du, 0.5s) steps(var(--st, 5)) both;
+      animation-delay: var(--d, 0ms);
+    }
+
+    @keyframes rv {
+      0% {
+        opacity: 0;
+        transform: translate(var(--jx, 0), var(--jy, 8px));
+        text-shadow:
+          calc(var(--rx, 5px) * -1) 0 var(--rs),
+          var(--rx, 5px) 0 var(--bs);
+      }
+
+      50% {
+        opacity: 0.75;
+        transform: translate(calc(var(--jx, 0) * -0.4), calc(var(--jy, 8px) * 0.35));
+        text-shadow:
+          calc(var(--rx, 5px) * -0.6) 0 var(--rs),
+          calc(var(--rx, 5px) * 0.6) 0 var(--bs);
+      }
+
+      100% {
+        opacity: 1;
+        transform: none;
+        text-shadow: 0 0 0 transparent;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+
+      .rv,
+      main.sm-in,
+      main.sm-out {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">V. L. Wianata</a>
+      <nav aria-label="Main">
+        <a href="../index.html#home" data-v="home">Home</a><a href="../index.html#work" data-v="work"
+          class="on">Work</a><a href="../index.html#cv" data-v="cv">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="v-art" class="on">
+    <div class="wrap"></div>
+  </main>
+  <footer class="wrap" style="
+        border-top: 1px solid var(--ink);
+        padding-top: 14px;
+        padding-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        font-style: italic;
+        font-size: 15px;
+        color: var(--dim);
+      ">
+    <span>© 2026 Vinshent L. Wianata</span><span>Jakarta</span>
+  </footer>
+  <script>
+    /* ===== 0. HELPERS ===== */
+    const $ = (s, r = document) => r.querySelector(s),
+      $$ = (s, r = document) => [...r.querySelectorAll(s)],
+      reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ts = (n, f) => Array.from({ length: n }, (_, i) => f(i)); /* helper for placeholder curves */
+
+    /* ===== 1. CONTENT: edit this block ===== */
+    /* Images are file names inside ../img/ (extension is flexible: png, jpg, jpeg, webp, avif). */
+    const IMG_DIR = "../img/";
+    /* Link to the next work, shown at the bottom of the page. */
+    const NEXT = { title: "Teaching an LLM to read a marketplace", file: "lightning-in-a-bottle.html" };
+    /* [1], [2]... in the text are footnotes: they point at WORK.notes[0], notes[1]...
+ Figure types: img, row (4 screenshots), vid, yt, ig, pre (ASCII), line, bar, heat.
+ Figures with ph:1 use PLACEHOLDER data: replace with your results. */
+    const WORK = {
+      id: "forecast",
+      n: "iii",
+      y: "2025 – now",
+      title: "Statistical models against gradient boosting",
+      dek: "Forecasting national housing-subsidy series, one dataset at a time.",
+      short: "Dynamic regression, SARIMAX, LightGBM and XGBoost compared across several datasets.",
+      tags: "BP Tapera · SARIMAX, LightGBM, XGBoost · 7 min read",
+      abs: "At BP Tapera I build forecasting models for national housing-subsidy series, comparing dynamic regression, ARIMA / SARIMAX, LightGBM and XGBoost on each dataset instead of assuming one family wins everywhere. The data and results are confidential, so this page shows the method on synthetic series built to have different structure: where the statistical models win, where gradient boosting wins, and why the evaluation protocol matters more than either.",
+      sec: [
+        {
+          h: "Two families",
+          p: [
+            "Classical time-series models describe a series as trend, seasonality and autocorrelated noise, optionally driven by external regressors. ARIMA models a series’ own history; SARIMAX adds seasonal terms and exogenous regressors;[1] a dynamic regression puts the regressors first and lets ARIMA errors absorb what is left.",
+            "Gradient-boosted trees, LightGBM and XGBoost,[2] make no such assumptions. They learn from engineered features such as lags, rolling means, calendar fields and known future regressors, and can capture thresholds and interactions a linear model cannot. Their weakness is the mirror image: trees do not extrapolate a trend on their own, so the target is usually differenced or detrended first.[3]",
+          ],
+        },
+        {
+          h: "Why not pick a winner in advance",
+          p: [
+            "Housing-subsidy series do not share one shape. Some are smooth and seasonal, some respond to policy or macro regressors, and some shift level when a programme changes. So both families are fitted to every dataset, evaluated the same way, and whichever projects best for that dataset is kept. The rest of this page shows why, using synthetic data.",
+          ],
+        },
+        {
+          h: "Evaluating honestly",
+          p: [
+            "A single train/test split flatters whichever model happens to suit that window. Rolling-origin evaluation[4] refits the model at a sequence of forecast origins, always training only on what was known at that point, and scores the following 12 months. Future regressors are supplied as known scenarios, and every boosting feature is computed from information available at the origin, which is where most leakage hides.",
+            {
+              t: "pre",
+              x: `for origin in range(first_origin, n - horizon + 1, step):     # rolling origin, expanding window
+    train = series[:origin]                                    # only what was known at the origin
+    for name, model in models.items():
+        forecast = model.fit(train).predict(horizon)           # future regressors passed in as scenarios
+        errors[name].append(forecast - series[origin:origin + horizon])
+
+rmse = {name: sqrt(mean(square(concat(e)))) for name, e in errors.items()}`,
+              cap: "Sketch of the evaluation loop.",
+            },
+          ],
+        },
+        {
+          h: "A synthetic experiment",
+          p: [
+            "To show the approach without exposing any real data, I generated two monthly series of 168 observations and ran five models through the same protocol: 11 forecast origins six months apart, starting at month 96, each scored over a 12-month horizon.[5] Series A has the structure the statistical models assume: a trend, seasonality, a linear effect from an external driver and autocorrelated noise. Series B uses the same ingredients but adds a threshold effect of the driver, a driver-by-season interaction and a level shift at month 112.",
+            {
+              t: "line",
+              s: [
+                {
+                  n: "Actual",
+                  c: "#141414",
+                  d: [
+                    120.0, 119.5, 127.9, 133.4, 159.8, 155.8, 155.2, 134.6, 148.1, 142.8, 147.2, 152.8,
+                    154.3, 162.2, 145.1, 146.0, 145.0, 164.4, 160.1, 151.9, 150.4, 144.6, 134.8, 139.6,
+                    137.6, 139.7, 143.0, 143.8, 167.8, 165.7, 157.2, 153.2, 154.8, 135.9, 137.8, 139.8,
+                    138.5, 142.1, 142.2, 139.1, 145.1, 144.0, 144.0, 138.1, 140.2, 138.4, 141.6, 142.6,
+                  ],
+                },
+                {
+                  n: "SARIMAX",
+                  c: "#9a9a94",
+                  dash: 1,
+                  d: [
+                    120.0, 119.5, 127.9, 133.4, 159.8, 155.8, 155.2, 134.6, 148.1, 142.8, 147.2, 152.8,
+                    154.3, 162.2, 145.1, 146.0, 145.0, 164.4, 160.1, 151.9, 150.4, 144.6, 134.8, 139.6,
+                    137.6, 139.7, 143.0, 143.8, 167.8, 165.7, 157.2, 153.2, 154.8, 135.9, 137.8, 139.8,
+                    141.6, 151.5, 146.6, 146.7, 150.1, 156.2, 150.0, 147.6, 152.4, 139.1, 137.8, 152.6,
+                  ],
+                },
+                {
+                  n: "LightGBM",
+                  c: "#2540d9",
+                  d: [
+                    120.0, 119.5, 127.9, 133.4, 159.8, 155.8, 155.2, 134.6, 148.1, 142.8, 147.2, 152.8,
+                    154.3, 162.2, 145.1, 146.0, 145.0, 164.4, 160.1, 151.9, 150.4, 144.6, 134.8, 139.6,
+                    137.6, 139.7, 143.0, 143.8, 167.8, 165.7, 157.2, 153.2, 154.8, 135.9, 137.8, 139.8,
+                    140.0, 140.9, 144.0, 144.7, 146.0, 145.6, 144.2, 143.1, 140.5, 141.9, 144.5, 144.0,
+                  ],
+                },
+              ],
+              x: ["36 months before the origin", "12 months ahead", "series B, one forecast origin"],
+              cap: "One forecast origin on synthetic series B. Both models see the same history; the 12 months to the right are forecast.",
+            },
+            "On series A, the statistical models win. Dynamic regression reaches an RMSE of 1.97 and SARIMAX 2.19, against 4.20 for LightGBM and 4.28 for XGBoost. When the structure is linear and stable, models with few parameters use the data efficiently, while boosted trees spend part of it relearning a straight line. ARIMA without the driver is far behind at 8.83, which shows how much the external regressor is worth.",
+            {
+              t: "bar",
+              d: [
+                ["ARIMA", 8.83],
+                ["XGBoost", 4.28],
+                ["LightGBM", 4.2],
+                ["SARIMAX", 2.19],
+                ["Dynamic regression", 1.97],
+              ],
+              u: "",
+              cap: "Series A: forecast error (RMSE, lower is better). Synthetic data.",
+            },
+            "On series B the order flips. LightGBM reaches 6.70 and XGBoost 6.77, against 9.90 for dynamic regression and 10.60 for SARIMAX. A linear model cannot represent a threshold, so it keeps averaging across regimes, while the trees split on it directly.",
+            {
+              t: "bar",
+              d: [
+                ["ARIMA", 13.96],
+                ["SARIMAX", 10.6],
+                ["Dynamic regression", 9.9],
+                ["XGBoost", 6.77],
+                ["LightGBM", 6.7],
+              ],
+              u: "",
+              cap: "Series B: forecast error (RMSE, lower is better). Synthetic data.",
+            },
+            "Error grows with the horizon for every model, but on series B the boosted model stays ahead of SARIMAX at all 12 horizons. These datasets were built to have different structure, so the result illustrates a principle rather than measuring any real series.",
+            {
+              t: "line",
+              s: [
+                {
+                  n: "Dynamic regression",
+                  c: "#9a9a94",
+                  dash: 1,
+                  d: [7.7, 6.98, 9.34, 5.76, 9.94, 12.78, 11.56, 9.77, 10.68, 5.75, 10.84, 13.87],
+                },
+                {
+                  n: "SARIMAX",
+                  c: "#141414",
+                  d: [9.47, 8.67, 9.68, 7.86, 11.19, 12.13, 11.98, 11.38, 11.0, 7.67, 10.98, 13.53],
+                },
+                {
+                  n: "LightGBM",
+                  c: "#2540d9",
+                  d: [3.47, 5.69, 4.83, 6.11, 6.99, 6.35, 7.37, 8.08, 6.31, 5.5, 8.81, 8.79],
+                },
+              ],
+              x: ["1 month ahead", "12 months ahead", "series B, RMSE by horizon"],
+              cap: "Series B: forecast error by horizon. Synthetic data.",
+            },
+          ],
+        },
+        {
+          h: "From model to projection",
+          p: [
+            "A projection is only useful if it can be read. That means an uncertainty range rather than a single line, assumptions about future regressors stated explicitly, and a model choice that is revisited when new data changes the backtest ranking. The comparison matters most at that point: a ranking that was true last year can quietly stop being true.",
+          ],
+        },
+        {
+          h: "What I can’t show",
+          p: [
+            "The datasets, results and internal systems behind this work belong to a government agency, so none of it appears here. Everything on this page is synthetic, and the script that generates and evaluates it is in the repository.[5] I’m happy to walk through the real methodology, at the level I’m able to, in conversation.",
+          ],
+        },
+      ],
+      notes: [
+        `SARIMAX is ARIMA extended with seasonal terms and exogenous regressors; see the <a href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html" target="_blank" rel="noopener">statsmodels documentation</a>.`,
+        "Ke et al., “LightGBM: A Highly Efficient Gradient Boosting Decision Tree”, NeurIPS 2017. Chen and Guestrin, “XGBoost: A Scalable Tree Boosting System”, KDD 2016.",
+        "Tree ensembles predict averages of training targets, so they cannot extrapolate beyond the range they saw. Forecasting the change from the last observation, a differenced target, sidesteps this.",
+        "Hyndman and Athanasopoulos, Forecasting: Principles and Practice (3rd ed.), on time series cross-validation. See also Tashman (2000), “Out-of-sample tests of forecasting accuracy”, International Journal of Forecasting.",
+        `Code: <a href="../code/synthetic_forecast_benchmark.py">code/synthetic_forecast_benchmark.py</a> (Python, statsmodels, LightGBM, XGBoost, fixed random seed).`,
+      ],
+    };
+
+    /* ===== 2. RENDERER (rarely needs touching) ===== */
+    /* Image slots. Files live in /img and are referenced by name only.
+ The extension is flexible: "work1_1.png" is also found as .jpg .jpeg .webp or .avif.
+ Missing files show a dashed ASCII placeholder with the expected filename. */
+    function tryImg(name, done) {
+      const base = name.replace(/\.(png|jpe?g|webp|avif|gif)$/i, ""),
+        ext = [
+          ...new Set([name.slice(base.length), ".png", ".jpg", ".jpeg", ".webp", ".avif"].filter(Boolean)),
+        ],
+        im = new Image();
+      let i = 0;
+      im.onload = () => done(im);
+      im.onerror = () => {
+        if (++i < ext.length) im.src = IMG_DIR + base + ext[i];
+      };
+      im.src = IMG_DIR + base + ext[0];
+    }
+    const slot = ([s, c]) =>
+      `<figure class="slot" data-img="${s}"><div class="ph">┌─────────────┐\n│  drop image │\n└─────────────┘\nimg/${s}</div><figcaption>${c}</figcaption></figure>`;
+    function hyd(root) {
+      $$(".slot:not(.has)", root).forEach((f) =>
+        tryImg(f.dataset.img, (im) => {
+          im.alt = $("figcaption", f).textContent;
+          f.classList.add("has");
+          if (f.dataset.nat) f.classList.add("nat");
+          const ph = $(".ph", f);
+          if (ph) ph.remove();
+          f.prepend(im);
+        }),
+      );
+      $$(".lgo:not(.has)", root).forEach((f) =>
+        tryImg(f.dataset.img, (im) => {
+          im.alt = f.dataset.t;
+          f.classList.add("has");
+          f.append(im);
+        }),
+      );
+    }
+    /* charts */
+    function line(s, x) {
+      const w = 620,
+        h = 260,
+        L = 44,
+        R = 12,
+        T = 12,
+        B = 34,
+        a = s.flatMap((q) => q.d),
+        lo = Math.min(...a),
+        hi = Math.max(...a),
+        n = s[0].d.length,
+        X = (i) => L + (i * (w - L - R)) / (n - 1),
+        Y = (v) => h - B - ((v - lo) / (hi - lo)) * (h - T - B);
+      let o = `<svg viewBox="0 0 ${w} ${h}" role="img">`;
+      for (let k = 0; k < 5; k++) {
+        const v = lo + ((hi - lo) * k) / 4,
+          y = Y(v);
+        o += `<line class="gl" x1="${L}" x2="${w - R}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 3}" text-anchor="end">${v.toFixed(0)}</text>`;
+      }
+      s.forEach(
+        (q) =>
+          (o += `<polyline fill="none" stroke="${q.c}" stroke-width="1.5" ${q.dash ? 'stroke-dasharray="4 3"' : ""} points="${q.d.map((v, i) => X(i) + "," + Y(v)).join(" ")}"/>`),
+      );
+      return (
+        o +
+        `<text x="${L}" y="${h - 10}">${x[0]}</text><text x="${w - R}" y="${h - 10}" text-anchor="end">${x[1]}</text>${x[2] ? `<text x="${w / 2}" y="${h - 10}" text-anchor="middle">${x[2]}</text>` : ""}</svg>`
+      );
+    }
+    function bars(d, u) {
+      const w = 620,
+        m = Math.max(...d.map((r) => r[1])) * 1.1,
+        rh = 34;
+      let o = `<svg viewBox="0 0 ${w} ${d.length * rh + 14}" role="img">`;
+      d.forEach(([l, v], i) => {
+        const y = i * rh + 10,
+          bw = (v / m) * (w - 250);
+        o += `<text x="170" y="${y + 14}" text-anchor="end" style="fill:#141414;font-family:Newsreader;font-size:14px">${l}</text><rect x="182" y="${y + 2}" width="${bw}" height="16" fill="${i == d.length - 1 ? "#2540d9" : "#141414"}"/><text x="${188 + bw}" y="${y + 14}">${v}${u}</text>`;
+      });
+      return o + "</svg>";
+    }
+    function heat(m, l) {
+      const c = 56,
+        o0 = 70,
+        w = o0 + c * m.length + 10;
+      let o = `<svg viewBox="0 0 ${w} ${o0 + c * m.length}" style="max-width:460px;margin:auto" role="img">`;
+      m.forEach((r, i) => {
+        o += `<text x="${o0 - 8}" y="${o0 + i * c + c / 2 + 4}" text-anchor="end">${l[i]}</text><text x="${o0 + i * c + c / 2}" y="${o0 - 14}" text-anchor="middle">${l[i]}</text>`;
+        r.forEach(
+          (v, j) =>
+            (o += `<rect x="${o0 + j * c}" y="${o0 + i * c}" width="${c - 2}" height="${c - 2}" fill="#2540d9" fill-opacity="${0.06 + v * 0.94}"/><text x="${o0 + j * c + c / 2 - 1}" y="${o0 + i * c + c / 2 + 3}" text-anchor="middle" style="fill:${v > 0.5 ? "#fff" : "#141414"}">${v.toFixed(2)}</text>`),
+        );
+      });
+      return o + "</svg>";
+    }
+    function fig(f, n) {
+      if (f.t == "row")
+        return `<figure class="fig"><div class="slots row4">${f.src.map((x) => slot(x).replace('class="slot"', 'class="slot" data-nat="1"')).join("")}</div><figcaption><b>Figure ${n}.</b> ${f.cap}</figcaption></figure>`;
+      if (f.t == "img")
+        return `<figure class="fig"><div class="slots" style="grid-template-columns:1fr;max-width:${f.w || "none"};margin:0 auto">${slot([f.src, f.cap]).replace('class="slot"', 'class="slot" data-nat="1"')}</div><figcaption><b>Figure ${n}.</b> ${f.cap}</figcaption></figure>`;
+      const b =
+        f.t == "ig"
+          ? `<iframe class="ig" src="${f.src}" title="${f.cap}" allowfullscreen loading="lazy"></iframe>`
+          : f.t == "vid"
+            ? `<video src="${IMG_DIR}${f.src}" autoplay loop muted playsinline style="width:100%;display:block;background:#000"></video>`
+            : f.t == "yt"
+              ? `<iframe class="yt" src="${f.src}" title="${f.cap}" allowfullscreen loading="lazy"></iframe>`
+              : f.t == "line"
+                ? line(f.s, f.x)
+                : f.t == "bar"
+                  ? bars(f.d, f.u)
+                  : f.t == "heat"
+                    ? heat(f.m, f.l)
+                    : `<pre>${f.x}</pre>`,
+        lg =
+          f.t == "line" && f.s.length > 1
+            ? `<div class="lg">${f.s.map((q) => `<span><i style="border-color:${q.c}"></i>${q.n}</span>`).join("")}</div>`
+            : "";
+      return `<figure class="fig">${lg}<div class="fb">${b}</div><figcaption><b>Figure ${n}.</b> ${f.cap}${f.ph ? " <i>Placeholder data; replace with your results.</i>" : ""}</figcaption></figure>`;
+    }
+    function article(w) {
+      let n = 0;
+      const fn = (t) =>
+        t.replace(
+          /\[(\d+)\]/g,
+          (_, k) => `<sup>${k}</sup><span class="sn"><b>${k}</b> ${w.notes[k - 1]}</span>`,
+        );
+      return `<article class="art"><a class="back" href="../index.html#work">← All work</a><h1>${w.title}</h1><p class="dek">${w.dek}</p>
+ <div class="by"><span><b>Vinshent L. Wianata</b></span><span>${w.y}</span><span>${w.tags}</span></div>
+ <div class="abs"><i>Abstract.</i> ${w.abs}</div>
+ ${w.sec
+          .map(
+            (s, k) =>
+              `<section><h2>${k + 1}. ${s.h}</h2>${s.p
+                .map((p) =>
+                  typeof p == "string"
+                    ? `<p>${fn(p)}</p>`
+                    : []
+                      .concat(p)
+                      .map((f) => fig(f, ++n))
+                      .join(""),
+                )
+                .join("")}${k == 0 && w.q ? `<blockquote>${w.q}</blockquote>` : ""}${s.f
+                ? []
+                  .concat(s.f)
+                  .map((f) => fig(f, ++n))
+                  .join("")
+                : ""
+              }</section>`,
+          )
+          .join("")}
+ <div class="notes"><h2>Notes and references</h2><ol>${w.notes.map((x) => `<li>${x}</li>`).join("")}</ol></div>
+ <div class="next"><a href="../index.html#work">← All work</a><a href="${NEXT.file}">Next: ${NEXT.title} →</a></div></article>`;
+    }
+    /* page transition: staticy step-in + scramble decode */
+    function scr(el, delay) {
+      const ns = [],
+        w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) if (n.nodeValue.trim()) ns.push([n, n.nodeValue]);
+      const g = "01#%&*+<>/▒░",
+        tot = ns.reduce((a, x) => a + x[1].length, 0);
+      setTimeout(() => {
+        const st = performance.now(),
+          D = 300 + Math.random() * 300;
+        let lt = 0;
+        (function f(now) {
+          if (now - lt < 40 && now - st < D) {
+            requestAnimationFrame(f);
+            return;
+          }
+          lt = now;
+          const k = Math.floor(Math.min(1, (now - st) / D) * tot);
+          let c = 0;
+          ns.forEach(([nd, o]) => {
+            nd.nodeValue = [...o]
+              .map((ch, i) => (c + i < k || ch == " " ? ch : g[(Math.random() * g.length) | 0]))
+              .join("");
+            c += o.length;
+          });
+          if (k < tot) requestAnimationFrame(f);
+          else ns.forEach(([nd, o]) => (nd.nodeValue = o));
+        })(st);
+      }, delay);
+    }
+    function reveal(root) {
+      if (reduce) return;
+      let els = $$("h1,h2,h3,h4,p,li,dt,dd,blockquote,.by,.abs,figure,a.w,.btn,.back,.next", root).filter(
+        (e) => !e.closest("#role"),
+      );
+      els = els.filter((e) => !els.some((o) => o !== e && e.contains(o)));
+      els.forEach((e, i) => {
+        const d = Math.min(i * 55, 1000) + Math.random() * 140,
+          Q = (a, b) => a + Math.random() * (b - a),
+          V = (k, v) => e.style.setProperty(k, v);
+        V("--d", d + "ms");
+        V("--jx", Q(-9, 9) + "px");
+        V("--jy", Q(3, 16) + "px");
+        V("--rx", Q(2, 10) + "px");
+        V("--du", Q(0.35, 0.75) + "s");
+        V("--st", Math.round(Q(3, 7)));
+        e.classList.add("rv");
+        e.addEventListener(
+          "animationend",
+          (ev) => {
+            if (ev.target === e) e.classList.remove("rv");
+          },
+          { once: true },
+        );
+        const t = e.matches("a.w") ? e.querySelector("h3") : e;
+        if (t.textContent.length < 130 && !t.closest("figure")) scr(t, d);
+      });
+    }
+    /* RGB smear between pages (hash routes and real page loads) */
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    function smearOut(m) {
+      m.style.setProperty("--sx", rnd(8, 26) + "px");
+      m.style.setProperty("--sd", Math.random() < 0.5 ? -1 : 1);
+      m.classList.add("sm-out");
+    }
+    function smearIn(n) {
+      n.style.setProperty("--sx", rnd(8, 26) + "px");
+      n.style.setProperty("--sd", Math.random() < 0.5 ? -1 : 1);
+      n.classList.add("sm-in");
+      setTimeout(() => n.classList.remove("sm-in"), 500);
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (
+        !a ||
+        reduce ||
+        e.defaultPrevented ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        a.target ||
+        a.hasAttribute("download")
+      )
+        return;
+      const u = new URL(a.href, location.href);
+      if (
+        u.protocol !== location.protocol ||
+        u.origin !== location.origin ||
+        u.pathname === location.pathname
+      )
+        return;
+      e.preventDefault();
+      smearOut($("main.on"));
+      setTimeout(() => {
+        location.href = a.href;
+      }, 200);
+    });
+    addEventListener("pageshow", (e) => {
+      if (e.persisted) $$("main").forEach((m) => m.classList.remove("sm-out"));
+    });
+    /* nav scramble on hover */
+    $$("nav a").forEach((a) => {
+      const o = a.textContent;
+      a.addEventListener("mouseenter", () => {
+        if (reduce) return;
+        let n = 0;
+        const g = "01#%&*+<>/",
+          t = setInterval(() => {
+            a.textContent = [...o].map((c, k) => (k < n ? c : g[(Math.random() * g.length) | 0])).join("");
+            if (++n > o.length) {
+              clearInterval(t);
+              a.textContent = o;
+            }
+          }, 45);
+      });
+    });
+
+    /* ===== 3. START ===== */
+    document.title = WORK.title + " · Vinshent L. Wianata";
+    $("#v-art .wrap").innerHTML = article(WORK);
+    hyd(document);
+    reveal($("#v-art"));
+    if (!reduce) smearIn($("#v-art"));
+  </script>
+</body>
+
+</html>
