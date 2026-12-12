@@ -22,7 +22,7 @@ const ME = {
     ["dashboard.png", "Metabase dashboard"],
   ],
   job: {
-    t: "Data Team Intern",
+    t: "Data Engineering/Analytics",
     o: "BP Tapera, Ministry of Finance (Kemenkeu)",
     m: "2025 – present · Housing subsidy division",
     subs: [
